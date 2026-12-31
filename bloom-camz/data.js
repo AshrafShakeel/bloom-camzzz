@@ -431,7 +431,7 @@ window.BLOOM_DATA = {
 
       status: 'available',
       isActive: true,
-      launchAt: '2027-01-04T18:00:00+05:00',
+      launchAt: '2027-01-10T18:00:00+05:00',
       announceOnLaunch: true,
       sortOrder: 7
     },
@@ -466,7 +466,7 @@ window.BLOOM_DATA = {
 
       status: 'available',
       isActive: true,
-      launchAt: '2027-01-04T18:00:00+05:00',
+      launchAt: '2027-01-10T18:00:00+05:00',
       announceOnLaunch: true,
       sortOrder: 8
     },
@@ -501,7 +501,7 @@ window.BLOOM_DATA = {
 
       status: 'available',
       isActive: true,
-      launchAt: '2027-01-04T18:00:00+05:00',
+      launchAt: '2027-01-10T18:00:00+05:00',
       announceOnLaunch: true,
       sortOrder: 9
     }
