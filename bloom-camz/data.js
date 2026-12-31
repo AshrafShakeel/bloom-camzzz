@@ -20,6 +20,10 @@
 
 window.BLOOM_DATA = {
   settings: {
+    // Seasonal look. 'winter' = snow, snow globe, fairy lights, frosty colours.
+    // Winter khatam ho jaye to '' kar do — site normal cream/green theme par aa jayegi.
+    season: 'winter',
+
     whatsappNumber: '923172117112',
     instagramUrl: 'https://www.instagram.com/bloomcamzzz/',
     heroImage: 'images/FirstView/image.jpg',
@@ -211,7 +215,7 @@ window.BLOOM_DATA = {
         bestFor: ['Indoor flash', 'Parties', 'Warm nostalgic look']
       },
 
-      status: 'available',
+      status: 'sold',
       isActive: true,
       launchAt: null,
       announceOnLaunch: false,
@@ -219,7 +223,7 @@ window.BLOOM_DATA = {
     },
 
     // --------------------------------------------------------
-    // UPCOMING CAMERA SLOT 1
+    // SEPTEMBER DROP — CAMERA 1
     // --------------------------------------------------------
     {
       id: 'casio-exilim-ex-z1',
@@ -279,7 +283,7 @@ window.BLOOM_DATA = {
     },
 
     // --------------------------------------------------------
-    // UPCOMING CAMERA SLOT 2
+    // SEPTEMBER DROP — CAMERA 2
     // --------------------------------------------------------
     {
       id: 'samsung-es70',
@@ -337,7 +341,7 @@ window.BLOOM_DATA = {
     },
 
     // --------------------------------------------------------
-    // UPCOMING CAMERA SLOT 3
+    // SEPTEMBER DROP — CAMERA 3
     // --------------------------------------------------------
     {
       id: 'canon-ixy-powershot-25is',
@@ -390,11 +394,116 @@ window.BLOOM_DATA = {
         bestFor: ['Flash photos', 'Steadier handheld shots', 'Classic CCD look']
       },
 
-      status: 'available',
+      status: 'sold',
       isActive: true,
       launchAt: '2026-09-10T18:07:00+05:00',
       announceOnLaunch: true,
       sortOrder: 6
+    },
+
+    // --------------------------------------------------------
+    // UPCOMING CAMERA SLOT 1 — 4 January 2027
+    // name + cardImage bharna ZAROORI hai. Jab tak yeh khaali hain, camera
+    // sirf Coming Soon mein mystery gift box dikhega aur Collection mein nahi aayega.
+    // --------------------------------------------------------
+    {
+      id: 'jan-2027-camera-1',
+      name: '',
+      meta: '',
+      shortDescription: '',
+      description: '',
+      cardImage: '',
+      images: [],
+      specs: [],
+      compare: {
+        megapixels: null,
+        opticalZoom: null,
+        screenSize: null,
+        stabilization: null,
+        video: null,
+        storage: null,
+        battery: null,
+        condition: null,
+        boxIncluded: null,
+        accessories: null,
+        bestFor: []
+      },
+
+      status: 'available',
+      isActive: true,
+      launchAt: '2027-01-04T18:00:00+05:00',
+      announceOnLaunch: true,
+      sortOrder: 7
+    },
+
+    // --------------------------------------------------------
+    // UPCOMING CAMERA SLOT 2 — 4 January 2027
+    // name + cardImage bharna ZAROORI hai. Jab tak yeh khaali hain, camera
+    // sirf Coming Soon mein mystery gift box dikhega aur Collection mein nahi aayega.
+    // --------------------------------------------------------
+    {
+      id: 'jan-2027-camera-2',
+      name: '',
+      meta: '',
+      shortDescription: '',
+      description: '',
+      cardImage: '',
+      images: [],
+      specs: [],
+      compare: {
+        megapixels: null,
+        opticalZoom: null,
+        screenSize: null,
+        stabilization: null,
+        video: null,
+        storage: null,
+        battery: null,
+        condition: null,
+        boxIncluded: null,
+        accessories: null,
+        bestFor: []
+      },
+
+      status: 'available',
+      isActive: true,
+      launchAt: '2027-01-04T18:00:00+05:00',
+      announceOnLaunch: true,
+      sortOrder: 8
+    },
+
+    // --------------------------------------------------------
+    // UPCOMING CAMERA SLOT 3 — 4 January 2027
+    // name + cardImage bharna ZAROORI hai. Jab tak yeh khaali hain, camera
+    // sirf Coming Soon mein mystery gift box dikhega aur Collection mein nahi aayega.
+    // --------------------------------------------------------
+    {
+      id: 'jan-2027-camera-3',
+      name: '',
+      meta: '',
+      shortDescription: '',
+      description: '',
+      cardImage: '',
+      images: [],
+      specs: [],
+      compare: {
+        megapixels: null,
+        opticalZoom: null,
+        screenSize: null,
+        stabilization: null,
+        video: null,
+        storage: null,
+        battery: null,
+        condition: null,
+        boxIncluded: null,
+        accessories: null,
+        bestFor: []
+      },
+
+      status: 'available',
+      isActive: true,
+      launchAt: '2027-01-04T18:00:00+05:00',
+      announceOnLaunch: true,
+      sortOrder: 9
     }
   ]
 };

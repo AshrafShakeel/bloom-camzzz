@@ -9,6 +9,8 @@ const PRODUCTS = Array.isArray(DATA.products) ? DATA.products : [];
 
 const WHATSAPP_NUMBER = SETTINGS.whatsappNumber || '923094440016';
 const INSTAGRAM_URL = SETTINGS.instagramUrl || 'https://www.instagram.com/bloomcamzzz/';
+const IS_WINTER = SETTINGS.season === 'winter';
+if (!IS_WINTER) document.documentElement.removeAttribute('data-season');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============================================
@@ -76,8 +78,14 @@ function safeDate(value) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+// A camera needs a name and a photo before it can be sold. Unfinished slots
+// can still count down in Coming Soon, but never show up as blank cards.
+function isProductReady(product) {
+  return Boolean(product.name && (product.cardImage || product.images?.length));
+}
+
 function isProductLive(product, now = new Date()) {
-  if (!product || product.isActive === false) return false;
+  if (!product || product.isActive === false || !isProductReady(product)) return false;
   const launch = safeDate(product.launchAt);
   return !launch || launch <= now;
 }
@@ -186,7 +194,7 @@ if (progressBar) {
 
 /* ---- Cursor sparkle trail (desktop only) ---- */
 if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
-  const sparkleChars = ['✨', '·', '✦', '✧'];
+  const sparkleChars = IS_WINTER ? ['❄', '·', '❅', '✧'] : ['✨', '·', '✦', '✧'];
   let lastSparkle = 0;
 
   document.addEventListener('mousemove', (e) => {
@@ -234,7 +242,8 @@ function getRecentLaunch(product, now = new Date()) {
 
 function createProductCard(product) {
   const article = document.createElement('article');
-  article.className = 'card reveal';
+  const isSold = (product.status || '').toLowerCase() === 'sold';
+  article.className = `card reveal${isSold ? ' card--sold' : ''}`;
   article.dataset.tilt = '';
   article.dataset.productId = product.id;
 
@@ -249,8 +258,9 @@ function createProductCard(product) {
 
   let badgeText = product.badge || '';
   let badgeClass = '';
-  if ((product.status || '').toLowerCase() === 'sold') {
+  if (isSold) {
     badgeText = 'Sold';
+    badgeClass = ' card__tag--sold';
   } else if (!badgeText && getRecentLaunch(product)) {
     badgeText = 'New Drop';
     badgeClass = ' card__tag--new';
@@ -293,7 +303,7 @@ function createProductCard(product) {
   buy.dataset.buy = '';
   buy.dataset.productId = product.id;
 
-  if ((product.status || '').toLowerCase() === 'sold') {
+  if (isSold) {
     buy.textContent = 'Sold Out';
     buy.disabled = true;
     buy.classList.add('is-disabled');
@@ -309,7 +319,9 @@ function createProductCard(product) {
 
 function renderProducts() {
   if (!productCards) return;
-  const liveProducts = getLiveProducts();
+  // Cameras you can still buy come first; sortOrder decides the rest.
+  const soldRank = (product) => ((product.status || '').toLowerCase() === 'sold' ? 1 : 0);
+  const liveProducts = getLiveProducts().sort((a, b) => soldRank(a) - soldRank(b));
   productCards.innerHTML = '';
 
   if (!liveProducts.length) {
@@ -740,6 +752,37 @@ const comingSoonSub = document.getElementById('comingSoonSub');
 const countdownEl = document.getElementById('countdown');
 const mysteryRow = document.getElementById('mysteryRow');
 const notifyBtn = document.getElementById('notifyBtn');
+const comingSoonDate = document.getElementById('comingSoonDate');
+const heroDrop = document.getElementById('heroDrop');
+const heroDropText = document.getElementById('heroDropText');
+const heroDropTime = document.getElementById('heroDropTime');
+
+const formatLaunch = (date, options) =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', ...options }).format(date);
+
+function createGift(number, launchLabel) {
+  const gift = document.createElement('button');
+  gift.type = 'button';
+  gift.className = 'gift reveal';
+  gift.setAttribute('aria-expanded', 'false');
+  gift.setAttribute('aria-label', `Peek inside mystery camera ${number}`);
+  const faces = (names) => names.map((name) => `<i class="gift__face gift__face--${name}"></i>`).join('');
+  gift.innerHTML = `
+    <span class="gift__scene" aria-hidden="true">
+      <span class="gift__cube">
+        <span class="gift__box">${faces(['front', 'back', 'left', 'right', 'bottom'])}</span>
+        <span class="gift__peek"><i class="bi bi-camera-fill"></i><b>?</b></span>
+        <span class="gift__lid">${faces(['front', 'back', 'left', 'right', 'top'])}<span class="gift__bow"></span></span>
+      </span>
+    </span>
+    <span class="gift__label">Mystery camera ${number}</span>
+    <span class="gift__date">Unwraps ${launchLabel}</span>`;
+  gift.addEventListener('click', () => {
+    const open = gift.classList.toggle('is-open');
+    gift.setAttribute('aria-expanded', String(open));
+  });
+  return gift;
+}
 
 let activeCountdownTarget = null;
 let countdownRefreshLock = false;
@@ -752,6 +795,7 @@ function renderComingSoon() {
   if (!upcoming.length) {
     comingSoonSection.hidden = true;
     if (comingSoonNavLink) comingSoonNavLink.hidden = true;
+    if (heroDrop) heroDrop.hidden = true;
     activeCountdownTarget = null;
     requestAnimationFrame(() => typeof updateActiveNav === 'function' && updateActiveNav());
     return;
@@ -768,21 +812,40 @@ function renderComingSoon() {
   activeCountdownTarget = safeDate(upcoming[0].launchAt);
   countdownEl?.classList.remove('is-done');
 
+  if (comingSoonDate) {
+    const day = formatLaunch(activeCountdownTarget, { weekday: 'long', day: 'numeric', month: 'long' });
+    const time = formatLaunch(activeCountdownTarget, { hour: 'numeric', minute: '2-digit', hour12: true });
+    comingSoonDate.textContent = `${day}, ${time.toUpperCase()} Pakistan time`;
+  }
+  if (heroDrop) {
+    // Only the cameras landing at the counted-down moment.
+    const nextCount = upcoming.filter((p) => +safeDate(p.launchAt) === +activeCountdownTarget).length;
+    heroDrop.hidden = false;
+    heroDropText.textContent = `${nextCount} new ${nextCount === 1 ? 'camera lands' : 'cameras land'} ${formatLaunch(activeCountdownTarget, { day: 'numeric', month: 'long' })}`;
+  }
+
   if (mysteryRow) {
     mysteryRow.innerHTML = '';
-    upcoming.slice(0, 8).forEach(() => {
-      const card = document.createElement('div');
-      card.className = 'mystery-card reveal';
-      card.innerHTML = `
-        <div class="mystery-card__glow"></div>
-        <span class="mystery-card__mark">?</span>
-        <span class="mystery-card__ribbon">Coming Soon</span>`;
-      mysteryRow.appendChild(card);
+    upcoming.slice(0, 8).forEach((product, index) => {
+      const label = formatLaunch(safeDate(product.launchAt), { day: 'numeric', month: 'long' });
+      mysteryRow.appendChild(createGift(index + 1, label));
     });
     observeRevealElements(mysteryRow);
   }
 
   updateCountdown();
+}
+
+function setCountdownDigit(el, value) {
+  const text = String(value).padStart(2, '0');
+  if (el.textContent === text) return;
+  el.textContent = text;
+  if (!prefersReducedMotion) {
+    el.animate(
+      [{ transform: 'rotateX(80deg)', opacity: 0.25 }, { transform: 'rotateX(0)', opacity: 1 }],
+      { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
+  }
 }
 
 function updateCountdown() {
@@ -811,10 +874,11 @@ function updateCountdown() {
   const mins = Math.floor((diff % 3600000) / 60000);
   const secs = Math.floor((diff % 60000) / 1000);
 
-  cdDays.textContent = String(days).padStart(2, '0');
-  cdHours.textContent = String(hours).padStart(2, '0');
-  cdMins.textContent = String(mins).padStart(2, '0');
-  cdSecs.textContent = String(secs).padStart(2, '0');
+  setCountdownDigit(cdDays, days);
+  setCountdownDigit(cdHours, hours);
+  setCountdownDigit(cdMins, mins);
+  setCountdownDigit(cdSecs, secs);
+  if (heroDropTime) heroDropTime.textContent = days ? `${days}d ${hours}h` : `${hours}h ${mins}m`;
 }
 
 setInterval(updateCountdown, 1000);
@@ -921,6 +985,9 @@ if (wallScroll) {
   }, true);
   wallScroll.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      const max = wallScroll.scrollWidth - wallScroll.clientWidth;
+      const atEnd = e.deltaY > 0 ? wallScroll.scrollLeft >= max - 1 : wallScroll.scrollLeft <= 0;
+      if (atEnd) return; // let the page scroll on instead of trapping it
       wallScroll.scrollLeft += e.deltaY;
       e.preventDefault();
     }
@@ -1380,11 +1447,14 @@ if (heroStage && heroCharm && window.matchMedia('(hover: hover)').matches) {
    Product card tilt — reusable after dynamic renders
 ============================================ */
 function initTiltCards(root = document) {
-  if (!window.matchMedia('(hover: hover)').matches) return;
+  if (prefersReducedMotion || !window.matchMedia('(hover: hover)').matches) return;
   root.querySelectorAll('[data-tilt]').forEach((card) => {
     if (card.dataset.tiltReady === '1') return;
     card.dataset.tiltReady = '1';
     const maxTilt = 9;
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform .15s ease-out, box-shadow .3s';
+    });
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width;
@@ -1392,8 +1462,11 @@ function initTiltCards(root = document) {
       const rotateY = (px - 0.5) * maxTilt * 2;
       const rotateX = -(py - 0.5) * maxTilt * 2;
       card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      card.style.setProperty('--gx', `${px * 100}%`);
+      card.style.setProperty('--gy', `${py * 100}%`);
     });
     card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform .7s cubic-bezier(.22,1,.36,1), box-shadow .3s';
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
     });
   });

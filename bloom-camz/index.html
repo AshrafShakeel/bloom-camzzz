@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-season="winter">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="winter.css">
 </head>
 <body>
 
@@ -50,38 +51,50 @@
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <div class="hero__gingham" aria-hidden="true"></div>
-
-  <div class="hero__inner">
-    <p class="hero__eyebrow">౨ৎ vintage digicams</p>
-    <h1 class="hero__title">
-      tiny cameras,<br>
-      <span class="script">big memories</span>
-    </h1>
-    <p class="hero__sub">
-      Bringing back the digicam era.<br class="br-desktop">
-      Cute vintage cameras for capturing life the old school way.
-    </p>
-
-    <div class="hero__cta">
-      <a href="#collection" class="btn btn--primary">View the Collection</a>
-      <a href="#order" class="btn btn--ghost">How to Order</a>
-    </div>
+  <div class="hero__winter" aria-hidden="true">
+    <svg class="hero__hills" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+      <path class="hill-trees--far" d="M2 182L11 160L20 182ZM4 169L11 148L18 169ZM6 156L11 137L16 156ZM56 185L64 164L73 185ZM58 172L64 153L71 172ZM60 161L64 143L69 161ZM91 186L103 158L114 186ZM94 169L103 144L112 169ZM97 154L103 131L109 154ZM116 186L129 155L142 186ZM119 168L129 139L139 168ZM123 150L129 125L135 150ZM159 186L171 157L183 186ZM161 168L171 142L180 168ZM165 152L171 128L177 152ZM205 184L214 163L223 184ZM207 171L214 152L221 171ZM210 160L214 142L219 160ZM253 181L269 143L284 181ZM256 158L269 123L281 158ZM261 137L269 105L276 137ZM291 178L301 154L311 178ZM293 164L301 142L308 164ZM296 150L301 130L306 150ZM343 172L360 132L377 172ZM347 148L360 110L373 148ZM352 125L360 91L369 125ZM389 168L401 140L413 168ZM392 151L401 125L410 151ZM395 135L401 111L407 135ZM448 161L457 141L465 161ZM450 149L457 130L463 149ZM452 137L457 121L461 137ZM484 156L495 130L506 156ZM487 140L495 117L503 140ZM490 126L495 104L500 126ZM504 153L513 132L522 153ZM506 140L513 120L520 140ZM509 128L513 110L518 128ZM545 147L561 109L577 147ZM549 125L561 90L573 125ZM553 103L561 72L569 103ZM585 143L599 110L613 143ZM589 123L599 93L609 123ZM592 105L599 78L606 105ZM645 136L657 109L669 136ZM648 120L657 94L666 120ZM651 104L657 81L663 104ZM688 133L696 112L705 133ZM690 121L696 102L703 121ZM692 109L696 92L700 109ZM712 131L722 107L732 131ZM714 117L722 95L730 117ZM717 103L722 83L727 103ZM773 127L785 98L798 127ZM776 110L785 83L795 110ZM779 94L785 70L791 94ZM802 126L815 94L829 126ZM805 107L815 77L826 107ZM809 89L815 61L822 89ZM852 126L862 100L873 126ZM854 110L862 87L871 110ZM857 96L862 74L868 96ZM902 127L916 92L931 127ZM905 106L916 74L928 106ZM909 86L916 57L924 86ZM927 128L940 96L954 128ZM930 109L940 79L950 109ZM933 91L940 64L947 91ZM975 131L992 92L1008 131ZM979 108L992 72L1004 108ZM984 86L992 53L1000 86ZM1030 135L1041 110L1052 135ZM1033 120L1041 96L1049 120ZM1036 106L1041 84L1047 106ZM1083 141L1092 119L1101 141ZM1085 128L1092 108L1099 128ZM1087 116L1092 97L1097 116ZM1100 143L1115 107L1131 143ZM1104 122L1115 88L1127 122ZM1108 101L1115 71L1123 101ZM1136 147L1149 117L1161 147ZM1139 129L1149 101L1158 129ZM1142 112L1149 87L1155 112ZM1173 152L1187 118L1202 152ZM1176 132L1187 100L1198 132ZM1180 112L1187 84L1194 112ZM1241 161L1254 129L1268 161ZM1244 142L1254 112L1264 142ZM1247 124L1254 97L1261 124ZM1289 167L1300 141L1311 167ZM1292 151L1300 127L1309 151ZM1295 136L1300 114L1306 136ZM1323 171L1336 138L1350 171ZM1326 152L1336 121L1347 152ZM1330 133L1336 106L1343 133ZM1363 175L1375 146L1387 175ZM1366 158L1375 130L1384 158ZM1369 141L1375 116L1381 141ZM1409 180L1426 139L1443 180ZM1413 155L1426 118L1439 155ZM1418 133L1426 98L1435 133Z"/>
+      <path class="hill--far" d="M0 340L0 175L20 177L40 178L60 179L80 179L100 180L120 180L140 180L160 180L180 179L200 179L220 178L240 177L260 175L280 174L300 172L320 170L340 168L360 166L380 164L400 162L420 159L440 157L460 154L480 152L500 149L520 146L540 144L560 141L580 139L600 136L620 134L640 132L660 130L680 128L700 126L720 125L740 124L760 122L780 122L800 121L820 120L840 120L860 120L880 120L900 121L920 121L940 122L960 123L980 124L1000 126L1020 127L1040 129L1060 131L1080 133L1100 136L1120 138L1140 140L1160 143L1180 145L1200 148L1220 151L1240 153L1260 156L1280 158L1300 161L1320 163L1340 165L1360 168L1380 170L1400 172L1420 173L1440 175L1440 340Z"/>
+      <path class="hill-trees--near" d="M11 244L36 182L62 244ZM17 207L36 150L56 207ZM23 172L36 121L49 172ZM74 240L101 177L127 240ZM81 202L101 144L121 202ZM87 167L101 114L114 167ZM210 230L242 155L273 230ZM218 185L242 117L266 185ZM226 143L242 81L257 143ZM332 223L351 176L371 223ZM336 195L351 152L366 195ZM341 169L351 130L361 169ZM388 219L414 157L440 219ZM394 182L414 125L433 182ZM401 147L414 95L427 147ZM459 215L482 162L504 215ZM465 183L482 134L499 183ZM471 153L482 108L493 153ZM906 214L923 174L940 214ZM910 190L923 153L936 190ZM915 167L923 133L931 167ZM958 216L979 166L1000 216ZM963 186L979 139L995 186ZM968 158L979 115L990 158ZM1107 225L1123 187L1139 225ZM1111 202L1123 167L1135 202ZM1115 181L1123 149L1131 181ZM1163 230L1186 173L1210 230ZM1168 196L1186 143L1205 196ZM1175 164L1186 116L1198 164ZM1287 239L1316 171L1344 239ZM1294 198L1316 136L1337 198ZM1302 160L1316 103L1330 160ZM1391 245L1410 198L1430 245ZM1396 217L1410 174L1425 217ZM1401 191L1410 152L1420 191Z"/>
+      <path class="hill--near" d="M0 340L0 240L20 239L40 238L60 236L80 235L100 234L120 233L140 231L160 230L180 229L200 227L220 226L240 224L260 223L280 221L300 220L320 219L340 217L360 216L380 215L400 214L420 212L440 211L460 210L480 209L500 208L520 207L540 206L560 206L580 205L600 205L620 204L640 204L660 203L680 203L700 203L720 203L740 203L760 203L780 203L800 204L820 204L840 205L860 205L880 206L900 207L920 208L940 208L960 209L980 210L1000 212L1020 213L1040 214L1060 215L1080 216L1100 218L1120 219L1140 221L1160 222L1180 223L1200 225L1220 226L1240 228L1260 229L1280 230L1300 232L1320 233L1340 234L1360 236L1380 237L1400 238L1420 239L1440 240L1440 340Z"/>
+    </svg>
+    <canvas class="snow" data-snow></canvas>
   </div>
 
-  <div class="hero__stage" id="heroStage">
-    <span class="hero__sparkle hero__sparkle--1" aria-hidden="true">✨</span>
-    <span class="hero__sparkle hero__sparkle--2" aria-hidden="true">✦</span>
-    <span class="hero__sparkle hero__sparkle--3" aria-hidden="true">✧</span>
-    <span class="hero__sparkle hero__sparkle--4" aria-hidden="true">✿</span>
-    <div class="hero__charm" id="heroCharm">
-      <img src="images/FirstView/image.jpg" alt="Bloom Camz featured camera" id="heroImg">
-    </div>
-    <div class="hero__shadow"></div>
-  </div>
+  <div class="hero__layout">
+    <div class="hero__inner">
+      <a href="#coming-soon" class="hero__drop" id="heroDrop" hidden>
+        <i class="bi bi-gift-fill" aria-hidden="true"></i>
+        <span id="heroDropText"></span>
+        <b id="heroDropTime"></b>
+      </a>
+      <h1 class="hero__title">
+        tiny cameras,<br>
+        <span class="script">big memories</span>
+      </h1>
+      <p class="hero__sub">
+        Bringing back the digicam era.<br class="br-desktop">
+        Cute vintage cameras for capturing life the old school way.
+      </p>
 
-  <a href="#collection" class="hero__scroll" aria-label="Scroll to collection">
-    <span></span>
-  </a>
+      <div class="hero__cta">
+        <a href="#collection" class="btn btn--primary">View the Collection</a>
+        <a href="#order" class="btn btn--ghost">How to Order</a>
+      </div>
+    </div>
+
+    <!-- 3D digicam (scene.js). The photo stays as a fallback when WebGL is unavailable. -->
+    <div class="hero__stage" id="heroStage">
+      <div class="hero__charm" id="heroCharm">
+        <img src="images/FirstView/image.jpg" alt="Bloom Camz featured camera" id="heroImg">
+      </div>
+      <canvas class="hero__canvas" id="heroCanvas" role="img" aria-label="A 3D vintage digicam with a beaded charm"></canvas>
+      <div class="hero__controls" id="heroControls" hidden>
+        <span class="hero__hint">Drag to spin, tap for flash</span>
+        <button type="button" class="hero__turn" id="heroTurn"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> <span>See the screen</span></button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== TICKER ===== -->
@@ -107,7 +120,7 @@
   <div class="section__head reveal">
     <p class="section__eyebrow">the collection</p>
     <h2 class="section__title">Every one has a little charm on it</h2>
-    <p class="section__sub">Pick your little digicam Every camera is tested, cleaned, and ready to capture your next memory.</p>
+    <p class="section__sub">Pick your little digicam. Every camera is tested, cleaned, and ready to capture your next memory.</p>
   </div>
 
   <div class="cards" id="productCards"><!-- filled from data.js --></div>
@@ -208,12 +221,15 @@
 
 <!-- ===== COMING SOON (countdown + mystery cards) ===== -->
 <section class="coming-soon" id="coming-soon">
+  <canvas class="snow" data-snow aria-hidden="true"></canvas>
   <div class="coming-soon__inner">
     <p class="section__eyebrow section__eyebrow--light">something's brewing</p>
     <h2 class="section__title section__title--light" id="comingSoonHeading">New cameras dropping soon 👀</h2>
     <p class="coming-soon__sub" id="comingSoonSub">Fresh finds are on the way. Check back — or get notified the second they land.</p>
 
-    <div class="countdown" id="countdown" aria-live="polite">
+    <p class="coming-soon__date" id="comingSoonDate"></p>
+
+    <div class="countdown" id="countdown">
       <div class="countdown__unit">
         <span class="countdown__num" id="cdDays">00</span>
         <span class="countdown__label">days</span>
@@ -248,7 +264,7 @@
   <div class="section__head reveal">
     <p class="section__eyebrow">the wall</p>
     <h2 class="section__title">Pinned up, just for looks</h2>
-    <p class="section__sub">A little rotating gallery of cameras we love. Swap the photos any time — see the</p>
+    <p class="section__sub">A little gallery of moments and cameras we love. Drag along the line to see more.</p>
   </div>
 
   <div class="wall__scroll" id="wallScroll">
@@ -523,5 +539,6 @@
 
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="scene.js"></script>
 </body>
 </html>

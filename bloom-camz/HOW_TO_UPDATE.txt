@@ -89,5 +89,17 @@ data.js -> settings.newDropAlertHours
 IMPORTANT
 ---------
 - Existing images folder delete mat karna.
-- New deployment ke liye index.html, style.css, script.js, data.js GitHub par push karna.
+- New deployment ke liye index.html, style.css, winter.css, script.js, scene.js, data.js GitHub par push karna.
 - Uske baad normal product updates mein mostly sirf data.js + new images push karne honge.
+
+10) WINTER THEME ON / OFF
+-------------------------
+data.js -> settings.season
+'winter' = snow, snow globe, fairy lights
+''       = normal cream/green theme
+
+11) 4 JANUARY 2027 DROP
+-----------------------
+data.js ke end mein 3 slots hain (jan-2027-camera-1, 2, 3).
+4 January 6:00 PM se pehle name, cardImage, images, specs bhar do.
+Jis slot mein name ya photo nahi hogi woh launch par Collection mein nahi aayega.

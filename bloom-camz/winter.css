@@ -1,0 +1,105 @@
+/* ============================================
+   Bloom Camz — WINTER THEME
+   Everything here only applies while data.js has  season: 'winter'.
+   Plum + blush stay (that's the brand); cream/sage turn to frost/spruce.
+============================================ */
+html[data-season="winter"]{
+  --sage-deep:   #35636b;
+  --sage-mid:    #a9c7cc;
+  --sage-line:   #6f989f;
+  --cream:       #edf3f6;
+  --sand:        #d5e1e6;
+  --sand-deep:   #b8cbd3;
+  --ink:         #1c2a33;
+  --paper:       #fbfdfe;
+  --muted:       #465862;
+  --night:       #14303b;
+}
+
+[data-season="winter"] :is(.section__sub, .card__desc, .detail-modal__description,
+  .detail-modal__specs li, .detail-modal__promise p, .request-modal__hint,
+  .compare-picker__copy > p:last-child, .compare__helper, .compare__toggle-copy small,
+  .compare-value, .compare-bestfor span, .drop-modal__sub, .collection-empty){ color:var(--muted); }
+
+[data-season="winter"] .loader{ background:var(--night); }
+[data-season="winter"] .nav{ background:rgba(240,246,248,.86); }
+[data-season="winter"] .cursor-sparkle{ color:#7fb0bd; }
+[data-season="winter"] .snow{ display:block; }
+
+/* ---------- Hero: dusk over snowy hills ---------- */
+[data-season="winter"] .hero{
+  background:linear-gradient(180deg, #14303b 0%, #24505d 38%, #6c8f98 66%, #e6bfc1 90%);
+}
+[data-season="winter"] .hero__gingham{ display:none; }
+[data-season="winter"] .hero__winter{ display:block; position:absolute; inset:0; }
+.hero__hills{ position:absolute; left:0; bottom:-1px; width:100%; height:min(300px, 36%); }
+.hill-trees--far{ fill:#4d7680; }
+.hill--far{ fill:#b9d0d6; }
+.hill-trees--near{ fill:#1d4450; }
+.hill--near{ fill:#edf3f6; }
+
+[data-season="winter"] .hero__title{ color:#fff; }
+[data-season="winter"] .hero__title .script{ color:#f7cfd2; }
+[data-season="winter"] .hero__sub{ color:#e3eef1; }
+[data-season="winter"] .hero .btn--ghost{ border-color:rgba(255,255,255,.8); color:#fff; background:rgba(20,48,59,.62); }
+[data-season="winter"] .hero .btn--ghost:hover{ background:rgba(20,48,59,.85); }
+[data-season="winter"] .hero :focus-visible,
+[data-season="winter"] :is(.coming-soon, .order, .footer) :focus-visible{ outline-color:#f7cfd2; }
+
+/* ---------- Snow settled on the cards ---------- */
+[data-season="winter"] .card::before{
+  content:''; position:absolute; z-index:2; left:-5px; right:-5px; top:-9px; height:38px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 38' preserveAspectRatio='none'%3E%3Cpath d='M4 22C2 9 22 7 44 8 90 2 130 9 178 5c52-5 92 4 134 1 40-3 84-1 84 15 0 9-9 11-17 9-7-2-11-7-20-6-12 1-11 12-23 12s-13-13-27-13c-17 0-20 8-36 7-14-1-16-9-32-8-19 1-17 15-33 15s-15-14-32-15c-16-1-22 8-38 7-15-1-16-8-31-8-17 0-16 12-30 12S62 21 46 21c-14 0-18 9-29 10C10 31 5 29 4 22z' fill='%23ffffff'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 3px 3px rgba(28,60,75,.22));
+  transform:translateZ(30px);
+  pointer-events:none;
+}
+[data-season="winter"] .cards{ row-gap:48px; }
+
+/* ---------- Compare ---------- */
+[data-season="winter"] .compare{
+  background:linear-gradient(180deg, #e3edf1, var(--cream));
+}
+[data-season="winter"] .compare-picker{ background:var(--paper); }
+[data-season="winter"] .compare-picker__image-wrap{ background:linear-gradient(150deg, var(--sand), #eef4f6); }
+[data-season="winter"] .compare-picker--right .compare-picker__image-wrap{ background:linear-gradient(150deg, #e6eef1, var(--sage-mid)); }
+[data-season="winter"] .compare-row__metric{ background:rgba(227,237,241,.7); }
+
+/* ---------- Coming soon: winter night ---------- */
+[data-season="winter"] .coming-soon{
+  background:linear-gradient(180deg, #14303b, #0f2530);
+}
+
+/* ---------- Fairy lights on the wall rope ---------- */
+[data-season="winter"] .wall__track{ padding-top:10px; }
+[data-season="winter"] .wall__rope-line{ top:10px; background:#24505d; }
+[data-season="winter"] .wall__rope-line::before,
+[data-season="winter"] .wall__rope-line::after{
+  content:''; position:absolute; left:0; right:0; top:-9px; height:28px;
+  background-size:132px 28px;
+  animation:fairyLights 2.8s ease-in-out infinite;
+}
+[data-season="winter"] .wall__rope-line::before{
+  background-image:
+    radial-gradient(circle at 22px 14px, #fff3cf 0 4px, rgba(255,205,110,.55) 5px, transparent 13px),
+    radial-gradient(circle at 88px 14px, #ffe1e3 0 4px, rgba(226,120,134,.5) 5px, transparent 13px);
+}
+[data-season="winter"] .wall__rope-line::after{
+  background-image:radial-gradient(circle at 55px 14px, #e2fbff 0 4px, rgba(84,170,190,.55) 5px, transparent 13px),
+    radial-gradient(circle at 121px 14px, #fff3cf 0 4px, rgba(255,205,110,.55) 5px, transparent 13px);
+  animation-delay:-1.4s;
+}
+@keyframes fairyLights{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+
+/* ---------- Order: snow bank along the top ---------- */
+[data-season="winter"] .order{ position:relative; padding-top:170px; }
+[data-season="winter"] .order::before{
+  content:''; position:absolute; left:0; right:0; top:-1px; height:84px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 84' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V40C1320 78 1210 30 1070 46 930 62 860 86 710 66 560 46 480 28 330 52 200 72 90 66 0 40Z' fill='%23edf3f6'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+[data-season="winter"] .footer{ background:#0f2530; }
+
+@media (prefers-reduced-motion: reduce){
+  [data-season="winter"] .wall__rope-line::before,
+  [data-season="winter"] .wall__rope-line::after{ animation:none; }
+}
